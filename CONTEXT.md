@@ -45,3 +45,7 @@ Python 3.11 with uv, pyproject.toml (package=false), uv.lock, FastAPI, pytest, R
   - Documented BEA/Philadelphia Fed omissions and shutdown gaps (`1995:Q4` First; `2003:Q3` & `2018:Q4` Second; `2025:Q3`–`Q4` all three; `2026:Q3` Third) exclude `6` incomplete triplets and `10` quarters with missing required calendar lags (`1965:Q3`–`1966:Q2`, `1996:Q1`–`1996:Q4`, `2026:Q1`–`2026:Q2`), never coerced to zero.
   - Strictly lag-only forecast (no intra-quarter monthly indicators); `origin_date` is the quarter-end of `t-1`, whose advance estimate is published ~1 month into quarter `t` and ~3 months before `first[t]`.
   - Pandemic outliers (`2020:Q2` `-32.9038%`, `2020:Q3` `+33.0826%`) widen subsequent empirical quantile bands.
+
+## Web application
+
+The lead implemented the React and TypeScript client in `web/src`. The scenario controls query the service with the selected assumptions. The record explorer, case view, charts and exports share a single response. `serve.py` mounts compiled assets after the API routes. Run `npm --prefix web run build` and `npm --prefix web test` to exercise the production bundle.
