@@ -52,7 +52,9 @@ The [derived panel](data/routput_releases.csv) preserves missing cells and genui
 
 With $y_t$ the first estimate and $x_t$ the four prior first estimates standardized within the training sample, the expanding fit minimizes
 
-$$\sum_{j<t}(y_j-\beta_0-x_j^\top\beta)^2 + 10\lVert\beta\rVert_2^2.$$
+$$
+\sum_{j<t} (y_j - \beta_0 - x_j^\top \beta)^2 + 10 \|\beta\|_2^2.
+$$
 
 The persistence benchmark repeats $y_{t-1}$. The band adds the 10th and 90th percentiles of earlier out-of-sample errors to the forecast. Large pandemic errors affect later bands. Revisions are measured as the third release minus the first in percentage points. A warning changes if exactly one of those releases is strictly below the selected threshold. The third release can still be revised, and a single negative observation cannot establish a recession.
 
