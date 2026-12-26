@@ -22,8 +22,7 @@ OFFICIAL_LANDING_URL = (
     "real-time-data-set-for-macroeconomists"
 )
 OFFICIAL_RELEASES_PAGE_URL = (
-    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/"
-    "first-second-third-release-values"
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/first-second-third"
 )
 OFFICIAL_SOURCE_URL = (
     "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/"
