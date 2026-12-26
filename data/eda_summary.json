@@ -1,0 +1,258 @@
+{
+  "total_calendar_quarters": 245,
+  "complete_triplets": 239,
+  "incomplete_triplets": 6,
+  "date_range": {
+    "start": "1965-09-30",
+    "end": "2026-09-30"
+  },
+  "missingness": {
+    "first": {
+      "count": 3,
+      "missing_dates": [
+        "1995-12-31",
+        "2025-09-30",
+        "2025-12-31"
+      ]
+    },
+    "second": {
+      "count": 4,
+      "missing_dates": [
+        "2003-09-30",
+        "2018-12-31",
+        "2025-09-30",
+        "2025-12-31"
+      ]
+    },
+    "third": {
+      "count": 3,
+      "missing_dates": [
+        "2025-09-30",
+        "2025-12-31",
+        "2026-09-30"
+      ]
+    },
+    "most_recent": {
+      "count": 0,
+      "missing_dates": []
+    }
+  },
+  "genuine_zero_values": {
+    "zero_first_dates": [
+      "1967-03-31"
+    ],
+    "zero_second_dates": [
+      "1982-09-30"
+    ]
+  },
+  "distributions": {
+    "first": {
+      "n": 242,
+      "missing": 3,
+      "mean": 2.4886,
+      "std": 4.1804,
+      "min": -32.9038,
+      "p10": -0.3501,
+      "q25": 1.3763,
+      "median": 2.5812,
+      "q75": 4.0506,
+      "p90": 5.8319,
+      "max": 33.0826,
+      "iqr": 2.6743,
+      "mean_abs": 3.4687
+    },
+    "second": {
+      "n": 241,
+      "missing": 4,
+      "mean": 2.5803,
+      "std": 4.2639,
+      "min": -31.7041,
+      "p10": -0.5746,
+      "q25": 1.2725,
+      "median": 2.6752,
+      "q75": 4.2048,
+      "p90": 6.0536,
+      "max": 33.0683,
+      "iqr": 2.9323,
+      "mean_abs": 3.5945
+    },
+    "third": {
+      "n": 242,
+      "missing": 3,
+      "mean": 2.6497,
+      "std": 4.2934,
+      "min": -31.3827,
+      "p10": -0.5099,
+      "q25": 1.4161,
+      "median": 2.6149,
+      "q75": 4.3058,
+      "p90": 6.1454,
+      "max": 33.441,
+      "iqr": 2.8897,
+      "mean_abs": 3.6574
+    },
+    "most_recent": {
+      "n": 245,
+      "missing": 0,
+      "mean": 2.9374,
+      "std": 4.2628,
+      "min": -27.9759,
+      "p10": -0.8541,
+      "q25": 1.4001,
+      "median": 3.0087,
+      "q75": 4.4085,
+      "p90": 6.8554,
+      "max": 34.8553,
+      "iqr": 3.0084,
+      "mean_abs": 3.8183
+    },
+    "revision_1_2": {
+      "n": 240,
+      "missing": 5,
+      "mean": 0.1185,
+      "std": 0.6164,
+      "min": -2.4444,
+      "p10": -0.5717,
+      "q25": -0.2625,
+      "median": 0.0966,
+      "q75": 0.4456,
+      "p90": 0.9041,
+      "max": 2.0589,
+      "iqr": 0.7081,
+      "mean_abs": 0.4671
+    },
+    "revision_1_3": {
+      "n": 241,
+      "missing": 4,
+      "mean": 0.1737,
+      "std": 0.7332,
+      "min": -3.0383,
+      "p10": -0.6553,
+      "q25": -0.2842,
+      "median": 0.1682,
+      "q75": 0.587,
+      "p90": 1.061,
+      "max": 2.227,
+      "iqr": 0.8712,
+      "mean_abs": 0.5722
+    },
+    "revision_2_3": {
+      "n": 240,
+      "missing": 5,
+      "mean": 0.0554,
+      "std": 0.3717,
+      "min": -1.9455,
+      "p10": -0.3431,
+      "q25": -0.0943,
+      "median": 0.0237,
+      "q75": 0.2445,
+      "p90": 0.4905,
+      "max": 1.4885,
+      "iqr": 0.3388,
+      "mean_abs": 0.2566
+    },
+    "revision_1_most_recent": {
+      "n": 242,
+      "missing": 3,
+      "mean": 0.457,
+      "std": 1.9624,
+      "min": -5.6326,
+      "p10": -1.8212,
+      "q25": -0.7387,
+      "median": 0.4165,
+      "q75": 1.4992,
+      "p90": 2.6699,
+      "max": 8.9702,
+      "iqr": 2.238,
+      "mean_abs": 1.4997
+    }
+  },
+  "era_comparison": {
+    "gnp_era_pre_1991_q4": {
+      "n": 105,
+      "date_range": {
+        "start": "1965-09-30",
+        "end": "1991-09-30"
+      },
+      "first_mean": 2.5154,
+      "revision_1_3_mean": 0.1834,
+      "revision_1_3_mae": 0.6161,
+      "second_equals_third_fraction": 0.3143
+    },
+    "gdp_era_from_1991_q4": {
+      "n": 134,
+      "date_range": {
+        "start": "1991-12-31",
+        "end": "2026-06-30"
+      },
+      "first_mean": 2.4255,
+      "revision_1_3_mean": 0.1641,
+      "revision_1_3_mae": 0.5354,
+      "second_equals_third_fraction": 0.0
+    }
+  },
+  "threshold_crossings": {
+    "-1.0": {
+      "threshold": -1.0,
+      "first_vs_third_flips": 3,
+      "first_vs_most_recent_flips": 13
+    },
+    "0.0": {
+      "threshold": 0.0,
+      "first_vs_third_flips": 8,
+      "first_vs_most_recent_flips": 17
+    },
+    "1.0": {
+      "threshold": 1.0,
+      "first_vs_third_flips": 16,
+      "first_vs_most_recent_flips": 25
+    },
+    "2.0": {
+      "threshold": 2.0,
+      "first_vs_third_flips": 23,
+      "first_vs_most_recent_flips": 48
+    },
+    "3.0": {
+      "threshold": 3.0,
+      "first_vs_third_flips": 24,
+      "first_vs_most_recent_flips": 66
+    }
+  },
+  "largest_revisions_1_to_3": [
+    {
+      "date": "2014-03-31",
+      "quarter": "2014:Q1",
+      "first": 0.1079,
+      "third": -2.9304,
+      "revision_1_3": -3.0383
+    },
+    {
+      "date": "2008-12-31",
+      "quarter": "2008:Q4",
+      "first": -3.8037,
+      "third": -6.3424,
+      "revision_1_3": -2.5387
+    },
+    {
+      "date": "1975-09-30",
+      "quarter": "1975:Q3",
+      "first": 11.1584,
+      "third": 13.3854,
+      "revision_1_3": 2.227
+    },
+    {
+      "date": "1975-06-30",
+      "quarter": "1975:Q2",
+      "first": -0.3073,
+      "third": 1.859,
+      "revision_1_3": 2.1663
+    },
+    {
+      "date": "1981-03-31",
+      "quarter": "1981:Q1",
+      "first": 6.5074,
+      "third": 8.5544,
+      "revision_1_3": 2.047
+    }
+  ]
+}

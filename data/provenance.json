@@ -1,0 +1,94 @@
+{
+  "variable_id": "ROUTPUT",
+  "series_name": "Real GNP/GDP (ROUTPUT)",
+  "units": "Q/Q Growth (Annual Rate, Percentage Points)",
+  "source": "Federal Reserve Bank of Philadelphia \u2014 Real-Time Data Set for Macroeconomists",
+  "original_agency": "Bureau of Economic Analysis (BEA)",
+  "official_landing_url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists",
+  "official_releases_page_url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/first-second-third-release-values",
+  "official_source_url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/routput_first_second_third.xlsx",
+  "notes_metadata": {
+    "variable_id": "ROUTPUT",
+    "unit_of_measurement": "Q/Q Growth (Annual Rate, Percentage Points)",
+    "source": "Bureau of Economic Analysis (BEA)",
+    "series_reported": "First-Release, Second-Release, Third-Release, and the Most-Recent-Release Values",
+    "prepared_by": "Real-Time Data Research Center, Federal Reserve Bank of Philadelphia",
+    "last_updated_on": "November 25, 2026",
+    "series_title": "Real GNP/GDP"
+  },
+  "xlsx_sha256": "0e93ba6e1d72960bfbe58392f457e6612a06546069527b60838ee31639cf4c92",
+  "xlsx_bytes": 16469,
+  "documentation_pdf_sha256": "306460c8403545c57761e2c88d0957b2e78ae42bb5187bd20d4cf8d388b1be7f",
+  "normalized_csv_path": "data/routput_releases.csv",
+  "normalized_csv_sha256": "8a09dd28f205afce4fd3c0af87981c2465d22d080ce8e4882adb98dd972fdcce",
+  "generated_at_utc": "2026-12-26T14:33:46.946419+00:00",
+  "total_quarters": 245,
+  "complete_triplets": 239,
+  "date_range": {
+    "start": "1965-09-30",
+    "end": "2026-09-30"
+  },
+  "quarter_range": {
+    "start": "1965:Q3",
+    "end": "2026:Q3"
+  },
+  "missingness": {
+    "first": {
+      "count": 3,
+      "dates": [
+        "1995-12-31",
+        "2025-09-30",
+        "2025-12-31"
+      ]
+    },
+    "second": {
+      "count": 4,
+      "dates": [
+        "2003-09-30",
+        "2018-12-31",
+        "2025-09-30",
+        "2025-12-31"
+      ]
+    },
+    "third": {
+      "count": 3,
+      "dates": [
+        "2025-09-30",
+        "2025-12-31",
+        "2026-09-30"
+      ]
+    },
+    "most_recent": {
+      "count": 0,
+      "dates": []
+    }
+  },
+  "incomplete_triplet_quarters": [
+    {
+      "date": "1995-12-31",
+      "quarter": "1995:Q4"
+    },
+    {
+      "date": "2003-09-30",
+      "quarter": "2003:Q3"
+    },
+    {
+      "date": "2018-12-31",
+      "quarter": "2018:Q4"
+    },
+    {
+      "date": "2025-09-30",
+      "quarter": "2025:Q3"
+    },
+    {
+      "date": "2025-12-31",
+      "quarter": "2025:Q4"
+    },
+    {
+      "date": "2026-09-30",
+      "quarter": "2026:Q3"
+    }
+  ],
+  "gnp_gdp_caveat": "Prior to December 1991 (1991:Q3 and earlier), BEA headline real output in ROUTPUT measured Real GNP before switching to Real GDP in December 1991. Additionally, in early historical vintages BEA often did not produce distinct third-release revisions, so Third frequently equals Second prior to the mid-1980s.",
+  "missingness_caveat": "Missing values reflect documented BEA/Philadelphia Fed omissions and federal government shutdowns (1995:Q4 First missing; 2003:Q3 and 2018:Q4 Second missing; 2025:Q3 and 2025:Q4 First/Second/Third missing; 2026:Q3 Third not yet released as of November 25, 2026). Missing values remain NaN and are never coerced to 0.0."
+}

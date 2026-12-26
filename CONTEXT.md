@@ -16,3 +16,32 @@ Python 3.11 with uv, pyproject.toml (package=false), uv.lock, FastAPI, pytest, R
 - Validate against real responses and record any contract deviations. Never generate fake production observations.
 
 ## Handoffs
+
+### Backend foundation (`feat/verified-vintages`)
+
+- **Modules implemented:**
+  - `engine/etl.py`: Cache-aware ingestion of Philadelphia Fed RTDSM `ROUTPUT` first/second/third releases (`https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/routput_first_second_third.xlsx`, worksheet `DATA`, `YYYY:Qn` -> ISO quarter-end), exponential-backoff retries via `httpx`, SHA-256 verification, missing-marker preservation (`#N/A` -> `NaN`, never coerced to `0.0`). Produces `data/routput_releases.csv` and `data/provenance.json`.
+  - `engine/eda.py`: Runnable EDA (`uv run --locked python -m engine.eda`) generating `data/eda_summary.json` (245 calendar quarters `1965-09-30`..`2026-09-30`, 239 complete triplets, pre-1991:Q4 GNP vs post-1991:Q4 GDP comparison, threshold crossings, largest revisions).
+  - `engine/model.py`: Causal expanding-window AR(4)-Ridge (`alpha=10.0`, within-window feature standardization, unpenalized intercept) predicting `first[t]` from calendar lags `first[t-1..t-4]` versus actual persistence `first[t-1]`, plus empirical 80% prediction bands (`10th`/`90th` quantiles) from strictly earlier out-of-sample errors (`min_train_samples=40`, `min_residual_samples=16`). Generates `data/evaluation_gdp_h1.json`.
+  - `engine/api.py`: Offline FastAPI app (`engine.api:app` / `create_app`) serving `/health`, `/api/v1/meta`, `/api/v1/replay`, and `/api/v1/evidence` from checked-in `data/` artifacts without requiring `data/cache/`.
+- **API contract and verified behavior:**
+  - `GET /health` -> `200`, `{"status": "ok", "dataset_quarters": 245, "complete_triplets": 239, "scored_rows": 173, "bounds": {"start": "1980-09-30", "end": "2025-06-30"}}`.
+  - `GET /api/v1/meta` -> `200`, `groups=[{"id": "gdp", "label": "US Real GNP/GDP (ROUTPUT, Q/Q Annualized %)"}]`, `horizons=[1]`, `default_group="gdp"`, `default_horizon=1`, source URL, methodology, limitations.
+  - `GET /api/v1/replay` -> `200`, optional `group`, `horizon`, `start`, `end`, `level` (slider `min=-5.0`, `max=5.0`, `step=0.25`, `default=0.0`); rejects unknown group/horizon, malformed dates, `start > end`, out-of-range/non-finite `level`, and empty date slices with `400`/`422`; keeps `bounds` independent of date filters; annotates each row with `origin_date`, `latest_input_quarter`, `actual`, `second`, `third`, `most_recent`, `revision` (`third - first`), `forecast`, `baseline`, `lower`, `upper`, `in_band`, `flipped`, and `scenario` (`false_alarm`, `missed_warning`, `confirmed_warning`, `clear`); computes `summary` (`n`, `mae`, `baseline_mae`, `rmse`, `baseline_rmse`, `coverage`, `flips`, `false_alarms`, `missed_warnings`, `confirmed_warnings`, `mean_revision`, `mean_abs_revision`) over selected rows.
+  - `GET /api/v1/evidence` -> `200`, full provenance (URLs, SHA-256 digests, missingness), EDA summary, and evaluation results + excluded quarter log.
+- **Measured real results (full held-out range `1980-09-30` to `2025-06-30`, `n=173`):**
+  - Model MAE `2.1012` pp (RMSE `5.1419`) vs persistence baseline `first[t-1]` MAE `2.5638` pp (RMSE `6.396`).
+  - Empirical 80% band coverage `0.8439` (`84.39%`).
+  - Mean revision (`third - first`) `+0.1662` pp, mean absolute revision `0.5742` pp; at `level=0.0`, `5` flips (`2` false alarms, `3` missed warnings, `16` confirmed warnings).
+  - Full-dataset EDA (`245` quarters, `239` complete triplets): `revision_1_3` mean `+0.1737` pp, MAE `0.5722` pp; `8` flips at `0.0%` between first and third (`17` between first and most recent).
+- **Reproducibility commands:**
+  - `uv run --locked python -m engine.etl` (uses `data/cache/routput_first_second_third.xlsx` when present, or pass `--refresh --allow-network`)
+  - `uv run --locked python -m engine.eda`
+  - `uv run --locked python -m engine.model`
+  - `uv run --locked pytest -v` (`22 passed`)
+  - `uv run --locked ruff check .` and `uv run --locked ruff format --check .`
+- **Limitations & caveats:**
+  - Pre-December 1991 observations (`1991:Q3` and earlier) in `ROUTPUT` measure Real GNP before BEA switched to Real GDP in December 1991; early historical vintages frequently report `Third == Second` (`31.43%` of pre-`1991:Q4` triplets vs `0.0%` afterward).
+  - Documented BEA/Philadelphia Fed omissions and shutdown gaps (`1995:Q4` First; `2003:Q3` & `2018:Q4` Second; `2025:Q3`–`Q4` all three; `2026:Q3` Third) exclude `6` incomplete triplets and `10` quarters with missing required calendar lags (`1965:Q3`–`1966:Q2`, `1996:Q1`–`1996:Q4`, `2026:Q1`–`2026:Q2`), never coerced to zero.
+  - Strictly lag-only forecast (no intra-quarter monthly indicators); `origin_date` is the quarter-end of `t-1`, whose advance estimate is published ~1 month into quarter `t` and ~3 months before `first[t]`.
+  - Pandemic outliers (`2020:Q2` `-32.9038%`, `2020:Q3` `+33.0826%`) widen subsequent empirical quantile bands.
